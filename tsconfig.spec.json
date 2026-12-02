@@ -12,6 +12,7 @@
     "moduleResolution": "bundler",
     "lib": [
       "es2023",
+      "es2025.iterator",
       "dom"
     ],
     "types": [

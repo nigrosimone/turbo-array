@@ -5,11 +5,12 @@ Turbo Array is a lightweight, high-performance library for building array pipeli
 A pipeline built with Turbo Array runs the whole chain in a single loop, with no
 intermediate arrays. On 100k elements, `filter -> map -> reduce`:
 
-|                                       | ms     | vs vanilla |
-| ------------------------------------- | ------ | ---------- |
-| `array.filter(f).map(m).reduce(r, 0)` | 645    | 1.00x      |
-| **Turbo Array (default)**             | **64** | **10.15x** |
-| Turbo Array, `{ compile: false }`     | 240    | 2.69x      |
+|                                                                          | ms     | vs vanilla |
+| ------------------------------------------------------------------------ | ------ | ---------- |
+| `array.filter(f).map(m).reduce(r, 0)`                                    | 459    | 1.00x      |
+| **Turbo Array (default)**                                                | **47** | **9.77x**  |
+| Turbo Array, `{ compile: false }`                                        | 360    | 1.27x      |
+| `array.values().filter(f).map(m).reduce(r, 0)` (ES2025 iterator helpers) | 672    | 0.68x      |
 
 The gain grows with the length of the chain — a six operation pipeline reaches
 about 20x — and shrinks to roughly nothing for a single operation, where a

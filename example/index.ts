@@ -158,7 +158,10 @@ const time = (fn: () => unknown) => {
 const vanillaMs = time(() => big.filter(isEven).map(double).reduce(sum, 0));
 const turboMs = time(() => complexSum(big));
 const runtimeMs = time(() => runtimeSum(big));
+// ES2025 iterator helpers: lazy and one pass too, but through the iterator protocol.
+const iteratorMs = time(() => big.values().filter(isEven).map(double).reduce(sum, 0));
 
 console.log(`    vanilla                    ${vanillaMs.toFixed(0).padStart(5)} ms   1.00x`);
 console.log(`    turbo (compiled)           ${turboMs.toFixed(0).padStart(5)} ms  ${(vanillaMs / turboMs).toFixed(2).padStart(5)}x`);
-console.log(`    turbo { compile: false }   ${runtimeMs.toFixed(0).padStart(5)} ms  ${(vanillaMs / runtimeMs).toFixed(2).padStart(5)}x\n`);
+console.log(`    turbo { compile: false }   ${runtimeMs.toFixed(0).padStart(5)} ms  ${(vanillaMs / runtimeMs).toFixed(2).padStart(5)}x`);
+console.log(`    iterator helpers           ${iteratorMs.toFixed(0).padStart(5)} ms  ${(vanillaMs / iteratorMs).toFixed(2).padStart(5)}x\n`);
