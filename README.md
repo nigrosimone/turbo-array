@@ -1,5 +1,10 @@
 # Turbo Array
 
+[![npm version](https://img.shields.io/npm/v/turbo-array)](https://www.npmjs.com/package/turbo-array)
+[![Tests](https://github.com/nigrosimone/turbo-array/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nigrosimone/turbo-array/actions/workflows/ci.yml)
+[![Node.js](https://img.shields.io/node/v/turbo-array?label=Node.js)](https://nodejs.org)
+[![License](https://img.shields.io/npm/l/turbo-array)](./LICENSE)
+
 Turbo Array is a lightweight, high-performance library for building array pipelines that run as one fused loop. It supports `filter`, `map`, `reduce`, `forEach`, `find`, `findIndex`, `some`, `every` and `join`, and every operation mirrors the semantics of its `Array.prototype` counterpart — including the index each callback receives — so a pipeline always agrees with the equivalent vanilla chain.
 
 A pipeline built with Turbo Array runs the whole chain in a single loop, with no
