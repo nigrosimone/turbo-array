@@ -340,6 +340,19 @@ describe('the compiled and the runtime path agree with each other and with nativ
   });
 });
 
+it.each([true, false])('keeps filter indexes local to nested calls (compile: %s)', (compile) => {
+  const visit = turbo<{ hidden?: boolean; visitChildren?: () => void }>({ compile })
+    .filter((node) => !node.hidden)
+    .map((node, index) => {
+      node.visitChildren?.();
+      return index;
+    })
+    .build();
+
+  const root = { visitChildren: () => visit([{}, {}, {}]) };
+  expect(visit([root, { hidden: true }, {}])).toEqual([0, 1]);
+});
+
 describe('the runtime path refreshes reduce seeds like the compiled one', () => {
   it.each([
     ['an empty array', [] as number[], [1, 2], [1, 2]],
