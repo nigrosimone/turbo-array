@@ -87,7 +87,6 @@ export const createRuntimePipeline = <S = any, R = any, C extends Record<string,
   const separator = joinOperation ? joinOperation.separator : '';
 
   const stepCount = steps.length;
-  const counters = new Array<number>(stageCount);
 
   return ((array: any[], context?: C) => {
     if (!Array.isArray(array)) {
@@ -97,9 +96,8 @@ export const createRuntimePipeline = <S = any, R = any, C extends Record<string,
     // close over it themselves, so it is only referenced to keep the signature.
     void context;
 
-    for (let c = 0; c < stageCount; c++) {
-      counters[c] = 0;
-    }
+    // A callback can run this same pipeline again before the outer call finishes.
+    const counters = stageCount === 0 ? undefined : new Array<number>(stageCount).fill(0);
 
     const length = array.length;
     const collected: any[] = hasReduce ? (undefined as never) : hasFilter ? [] : new Array(length);
@@ -138,7 +136,7 @@ export const createRuntimePipeline = <S = any, R = any, C extends Record<string,
             if (!step.fn(item, index)) {
               dropped = true;
             } else if (step.counter !== -1) {
-              index = counters[step.counter]++;
+              index = counters![step.counter]++;
             }
             break;
           case MAP:
