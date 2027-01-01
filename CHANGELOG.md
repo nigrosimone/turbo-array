@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/nigrosimone/turbo-array/compare/v1.3.0...v1.3.1) (2027-01-01)
+
+### Bug Fixes
+
+* keep filter indexes local to each runtime pipeline call ([f6224f1](https://github.com/nigrosimone/turbo-array/commit/f6224f1fa2d490cd35452025fd4ff46bc952cedd))
+* stop the example script from hanging CI ([847f11f](https://github.com/nigrosimone/turbo-array/commit/847f11f683ca2db5c4837b794e9e2da8f83565ee))
+* update example script to watch mode for live reloading ([bf20fc4](https://github.com/nigrosimone/turbo-array/commit/bf20fc4362d6f2a342727bb84a89b40b3d0af53c))
+
 ## [1.3.0](https://github.com/nigrosimone/turbo-array/compare/v1.2.4...v1.3.0) (2026-07-26)
 
 ### Features
